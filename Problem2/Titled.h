@@ -1,21 +1,16 @@
-#ifndef TITLEDNAME_H
-#define TITLEDNAME_H
-#include <iostream>
+#ifndef title_h
+#define title_h
+#include"Name.h"
+#include<iostream>
 using namespace std;
-class TitledName
-{  private:
-    char* firstName;
-    char middleInitial;
-    char* lastName;
-    char *title;
-    int length(const char* str);
-    void dynamicCopy(char*& dest, const char* src);
-public:
-    TitledName(const char*t,const char* first, char middle, const char* last);
-    TitledName(const TitledName& other);
-    ~TitledName();
-    void setTitle(const char*a);
-    void print();
+class TitleName: public Name
+{
+ char *title{};
+ public:
+TitleName(const char*,const char*,char,const char*);
+TitleName(const TitleName &);
+void setTitle(const char*);
+void print() const;
+~TitleName();
 };
-
 #endif
