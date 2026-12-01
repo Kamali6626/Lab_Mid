@@ -8,7 +8,7 @@ class FullName:public TitledName
     TitledName tname;
     char *honours;
     int length(const char* str);
-    void dynamicCopy(char*& dest, const char* src);
+    void Copy_fun(char*& dest, const char* src);
 public:
     FullName(const char*t,const char* first, char middle, const char* last, const char *h);
     FullName(const FullName& other);
