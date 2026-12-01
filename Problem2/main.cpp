@@ -1,4 +1,5 @@
 #include<iostream>
+#inlcude"Name.h"
 #include"Titled.h"
 int main(){
     TitledName name1{"Mr","Certified",'F',"Programmer"};
