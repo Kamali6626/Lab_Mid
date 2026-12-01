@@ -1,16 +1,13 @@
 #include <iostream>
 #include "Titled.h"
-
 using namespace std;
 int TitleName::length(const char* str) const
 {
     int len{};
-
     while (str[len] != '\0')
     {
         len++;
     }
-
     return len;
 }
 void TitleName::copy(char* dest, const char* src) const
@@ -28,30 +25,22 @@ TitleName::TitleName(const char* t, const char* first,
     : Name(first, middle, last)
 {
     int len = length(t);
-
     title = new char[len + 1];
-
-    copy(title, t);
+    copy_fun(title, t);
 }
 TitleName::TitleName(const TitleName& obj)
     : Name(obj)
 {
     int len = length(obj.title);
-
     title = new char[len + 1];
-
-    copy(title, obj.title);
+    copy_fun(title, obj.title);
 }
 void TitleName::setTitle(const char* str)
 {
     int len = length(str);
-
     char* temp = new char[len + 1];
-
-    copy(temp, str);
-
+    copy_fun(temp, str);
     delete[] title;
-
     title = temp;
 }
 void TitleName::print() const
