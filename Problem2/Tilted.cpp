@@ -1,46 +1,65 @@
-#include<iostream>
-#include"Name.h.h"
-#include"Titled.h"
+#include <iostream>
+#include "Titled.h"
+
 using namespace std;
-TitleName::TitleName(const char* t,const char* first, char middle,const char* last):Name(first,middle,last){
+int TitleName::length(const char* str) const
+{
     int len{};
-    while(t[len]!='\0'){
+
+    while (str[len] != '\0')
+    {
         len++;
     }
-    title=new char[len+1];
-    int i{};
-    for(; i<len; i++){
-        title[i]=t[i];
-    }
-    title[i]='\0';
+
+    return len;
 }
-TitleName::TitleName(const TitleName&obj):Name(obj){
-    int len{};
-    for(;obj.title[len]!='\0';len++);
-    
-     title=new char[len+1];
+void TitleName::copy(char* dest, const char* src) const
+{
     int i{};
-    for(; i<len; i++){
-        title[i]=obj.title[i];
+    while (src[i] != '\0')
+    {
+        dest[i] = src[i];
+        i++;
     }
-    title[i]='\0';
+    dest[i] = '\0';
 }
-void TitleName::setTitle(const char * str){
-    int len{};
-    for(;str[len]!='\0';len++);
-    delete[]title;
-     title=new char[len+1];
-    int i{};
-    for(; i<len; i++){
-        title[i]=str[i];
-    }
-    title[i]='\0';
+TitleName::TitleName(const char* t, const char* first,
+                     char middle, const char* last)
+    : Name(first, middle, last)
+{
+    int len = length(t);
+
+    title = new char[len + 1];
+
+    copy(title, t);
 }
-void TitleName::print()const{
-    cout<<title<<' ';
+TitleName::TitleName(const TitleName& obj)
+    : Name(obj)
+{
+    int len = length(obj.title);
+
+    title = new char[len + 1];
+
+    copy(title, obj.title);
+}
+void TitleName::setTitle(const char* str)
+{
+    int len = length(str);
+
+    char* temp = new char[len + 1];
+
+    copy(temp, str);
+
+    delete[] title;
+
+    title = temp;
+}
+void TitleName::print() const
+{
+    cout << title << ' ';
     Name::print();
-    
 }
-TitleName::~TitleName(){
-    delete[]title;
+TitleName::~TitleName()
+{
+    delete[] title;
 }
